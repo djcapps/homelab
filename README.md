@@ -36,8 +36,8 @@ Three Lenovo Tiny systems run Proxmox. A fourth runs Fedora for file storage, ba
 | ThinkCentre M90q Gen 3 | Core i9-12900T | 32 GB | Proxmox |
 | ThinkStation P330 Tiny | Core i7-9700T | 24 GB | Proxmox |
 | ThinkCentre M920q | Core i5-8500T | 32 GB | Fedora NAS and backup host |
-| GPU workstation | Ryzen 9 9950X | 64 GB | RTX 5090, 32 GB VRAM |
-| GPU workstation | Ryzen 7 7800X3D | 32 GB | RTX 4090, 24 GB VRAM |
+| RTX 5090 workstation (32 GB VRAM) | Ryzen 9 9950X | 64 GB | Windows, llama.cpp CUDA backend |
+| RTX 4090 workstation (24 GB VRAM) | Ryzen 7 7800X3D | 32 GB | Windows, llama.cpp RPC worker |
 
 The Proxmox hosts use local ZFS storage. The NAS has an 8 TB data disk and a separate 4 TB backup disk. Neither arrangement provides local disk redundancy. Managed Ethernet connects the lab; the Proxmox links currently run at 1 Gbps.
 
