@@ -10,7 +10,7 @@ I built a slightly unreasonable way to look at my home network. The black hole i
 
 *Only the ThinkPad is answering here, over Tailscale. That's enough to keep Wayfarer docked.*
 
-I gave my travel gear one ship and a fixed station. Wayfarer docks when either my ThinkPad P1 Gen 6 or my GL.iNet Mudi 7 (GL-E5800) answers over the LAN or Tailscale. If I shut down the laptop but the Mudi still answers over Tailscale, the ship stays put. I can open the inspector to see which device answered and over which connection. [My ThinkPad and travel kit](../README.md#thinkpad-p1-gen-6)
+I gave my travel gear one ship and a fixed station. Wayfarer docks when either my ThinkPad P1 Gen 6 or my GL.iNet Mudi 7 (GL-E5800) answers over the LAN or Tailscale. If I shut down the laptop but the Mudi still answers over Tailscale, the ship stays put. I can open the inspector to see which device answered and over which connection. [My ThinkPad and travel kit](hardware.md#thinkpad-p1-gen-6)
 
 When fresh checks show both devices are unreachable, Wayfarer backs away and disappears. The station stays where it is, labeled **Empty berth**. If neither device has a fresh positive reading and either check is missing or stale, the label reads **Presence unknown**. The Orrery polls once a second. A presence feed more than four seconds old expires, and an individual device reading expires after eight seconds.
 
