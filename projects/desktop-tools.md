@@ -4,7 +4,7 @@ The two workstations share a desk, monitors, and a recurring question: what is u
 
 [![Widget Dock collapsing and restoring the desktop controls](../images/widget-dock.gif)](../images/widget-dock.mp4)
 
-*[Open or download the short recording](../images/widget-dock.mp4), or view the [still frame](../images/widget-dock.jpg). Host labels are redacted; window movement and displayed readings are unchanged.*
+[Watch the dock open and close](../images/widget-dock.mp4) or [view the still](../images/widget-dock.jpg).
 
 ## SysWidget
 
@@ -46,4 +46,4 @@ The animation uses temporary window snapshots. Reduced motion is supported, and 
 
 [AI Control](gpu-inference.md#the-control-window) starts and stops the inference projects explicitly. Its window lifecycle is separate from model lifetime. The dock and the display controls manage windows or monitor settings; they do not make decisions about which model should occupy the GPUs.
 
-These are installed personal tools. This repository documents their behavior and failure cases; it does not contain distributable copies of the applications. The screenshots were captured from the running tools, and no HDR, input-switching, or process-termination tests were run while preparing this update.
+These are installed personal tools. This repository documents their behavior and failure cases; it does not contain distributable copies of the applications.

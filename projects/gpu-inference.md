@@ -6,8 +6,6 @@ I have an RTX 5090 workstation with 64 GB system RAM and an RTX 4090 workstation
   <img src="../images/gpu-workstations.jpg" width="580" alt="My two GPU workstation towers beside an APC UPS under the desk">
 </p>
 
-*The two workstations beside the rack. Original photograph, cropped.*
-
 ## Why split the workload
 
 The installed Q4_K_M 80B model file is about 48.4 GB, before runtime allocations. It does not fit on either card alone. Layer splitting makes use of hardware I already have, while keeping the HTTP API on the coordinator's loopback interface.
@@ -22,7 +20,7 @@ The RPC transport is experimental and is not authenticated or encrypted. Its int
   <img src="../images/ai-control.png" width="353" alt="AI Control with the two-GPU llama.cpp profile and ComfyUI both stopped">
 </p>
 
-*AI Control with both projects off. The profile label describes the selected configuration, not an active inference session.*
+*I've selected the two-GPU profile here. Both workloads are still off.*
 
 The React/TypeScript/Electron control window keeps model startup explicit. Opening it, or restoring it through [Widget Dock](desktop-tools.md#widget-dock-and-ai-control), does not allocate the GPUs. Closing the window also does not implicitly stop a running model.
 

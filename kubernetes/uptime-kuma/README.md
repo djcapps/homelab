@@ -1,27 +1,19 @@
 # Uptime Kuma on local storage
 
-The running deployment has one replica, a `Recreate` update strategy, and a 2 GiB local-path PVC. It uses the `louislam/uptime-kuma:1` image tag and a NodePort Service. Kubernetes startup, readiness, and liveness probes and resource requests and limits are not configured.
-
-`Recreate` makes the single-writer arrangement explicit during updates. It also means a deployment update interrupts the service. The volume is bound to one Talos VM, so another Ready node does not automatically provide another copy of Kuma's data.
+I run one Kuma pod on Spike3 and reach it through port `30001` on any Talos node. The pod writes its monitor definitions and history to a 2 GiB local-path volume on Spike3. A `Recreate` rollout stops the old pod before its replacement opens that database, so updates leave a gap in monitoring. The live deployment uses `louislam/uptime-kuma:1` and has no Kubernetes health probes or resource budgets.
 
 ## What the checks tell me
 
-![Uptime Kuma DNS monitor with response history and recorded timeouts](../../images/kuma-dns.png)
+![Kuma DNS monitor showing recent successful lookups above a history of query timeouts and recoveries](../../images/kuma-dns.png)
 
-*DNS query timeouts and later recoveries. The percentages belong to this monitor and its displayed windows; they are not an availability claim for the lab.*
+Every minute, Kuma asks my AdGuard Home resolver for the A records of `google.com`. The green bars cover the last hour. Farther down, each red row records a lookup that timed out, and the next green row lists the addresses AdGuard returned when it recovered. I'd miss that distinction if I only pinged the host.
 
-The DNS monitor asks the local AdGuard Home server for the A records of `google.com` every 60 seconds. Google is the test hostname shown in the screenshot; the configured resolver is AdGuard, not Google Public DNS.
-
-This checks whether AdGuard can answer a public-name lookup, using its cache or upstream resolution. It does not test ad blocking or prove that every client uses AdGuard. It also checks a different path from a host ping, which can succeed while resolution fails. The response-time graph gives me a place to start investigating, but a spike alone does not identify whether the delay was local, upstream, or in the monitoring path.
-
-The Jellyfin HTTP monitor records application reachability. Its history distinguishes connection refused from host unreachable, which narrows the first checks: listener and service state for the former, network path and guest state for the latter. Either message still needs investigation before assigning a cause. An HTTP success does not verify playback, transcoding, or access to every media file.
+For Jellyfin I check HTTP. When the history says `ECONNREFUSED`, I start by checking whether the service is listening. When it says `EHOSTUNREACH`, I look at the guest and the network path first. A `200 OK` tells me Jellyfin answered the request. I'd still have to play a title to check playback or transcoding.
 
 <details>
 <summary>Jellyfin HTTP check and failure history</summary>
 
-![Uptime Kuma HTTP monitor with successful responses and prior connection errors](../../images/kuma-http.png)
-
-*The private endpoint is covered in both the header and error rows. Error types remain visible.*
+![Kuma's Jellyfin monitor showing HTTP 200 responses between connection-refused and host-unreachable errors](../../images/kuma-http.png)
 
 </details>
 

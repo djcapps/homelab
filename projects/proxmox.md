@@ -8,11 +8,9 @@ Small machines make this practical to keep at home, but memory, PCIe slots, and 
   <img src="../images/mini-rack.jpg" width="360" alt="Four Lenovo Tiny computers in my mini rack, with a status display, disks, and power distribution">
 </p>
 
-*Original photograph, cropped with private screen headings, address labels, and disk identifiers redacted.*
-
 ![Proxmox guest inventory with running containers and stopped experiments](../images/proxmox-guests.png)
 
-*The three-host tree and one host's guest list. Names tied to the private network are redacted; guest states and resource readings are unchanged.*
+*The tree on the left shows all three hosts. The guest list on the right belongs to the selected host.*
 
 Containers handle services such as monitoring, DNS, Immich, and Jellyfin. VMs provide separate operating-system boundaries for Talos, Home Assistant, network experiments, and the [Orrery renderer](network-orrery.md). The captured list includes stopped desktop and CML guests alongside running services. Keeping the distinction visible helps separate expected shutdowns from outages.
 

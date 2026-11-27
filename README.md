@@ -1,45 +1,58 @@
 # Homelab
 
-A small rack, two GPU workstations, and a fairly persistent list of things to fix. I use this lab to work on networking, Linux, virtualization, Kubernetes, automation, and local AI infrastructure. It also runs services I use at home, including photo storage and monitoring.
+A small rack, two GPU workstations, and a fairly persistent list of things to fix. I run the services my household uses here, from DNS to photo storage. The little screen in the rack is how I keep an eye on them.
 
-![My desk, mini rack, and two GPU workstations](images/desk-area.jpg)
+## Network Orrery
 
-*This photo has light AI-assisted retouching and privacy redactions; [photo notes](images/README.md) describe the edits. The [rack close-up](projects/proxmox.md) uses an original photograph.*
+[![The gateway at the center of the Orrery, surrounded by host planets and their smaller service moons](images/orrery-overview.jpg)](projects/network-orrery.md)
 
-## Projects
+I built an orrery of my network. The black hole is my gateway. The planets are hosts, and the little moons tell me where their guests and services live. If I want to know which machine is carrying a Talos VM, I follow the little X-15 flying between the VM and its Proxmox host. If I want to know whether my travel gear is reachable, I look for a ship called Wayfarer at the dock.
 
-**[Network Orrery](projects/network-orrery.md).** The network as a planetary system: physical hosts are planets, their guests are moons, and live telemetry supplies the readings. The rack edition renders on a passed-through Intel Arc A310 and streams to a Raspberry Pi display. A separate WebGPU version runs on the 4090 workstation. The page includes recordings and the actual rendering path.
-
-[![Orbiting the black hole in the RTX 4090 workstation Orrery](images/kerr-closeup.gif)](projects/network-orrery.md)
-
-*The workstation renderer in motion. [More views and larger recordings](projects/network-orrery.md#the-workstation-version).*
-
-**[Desktop tools](projects/desktop-tools.md).** GPU and system telemetry, per-monitor HDR controls, a DDC/CI input switch, and a small dock that hides their windows without stopping the tools. The interesting problems are sample freshness, process ownership, and deciding when a hardware command has actually succeeded.
-
-**[Remote and mobile access](projects/mobile-access.md).** Tailscale connects my phone to the lab. A restricted NAS relay sends Wake-on-LAN packets, separate shortcuts open the workstation terminals, and the phone widget shows host readings. The screenshots include Claude Code using the 5090 workstation's shell from the phone.
-
-**[Talos and Kubernetes](projects/talos.md).** Three control-plane VMs run Talos 1.13.8 and Kubernetes 1.36.2. [Uptime Kuma](kubernetes/uptime-kuma/README.md) and AWX use local-path volumes. The notes and proposed Kuma manifest cover service checks, single-writer storage, and what happens when the VM holding the data is unavailable.
-
-**[Proxmox and recovery](projects/proxmox.md).** Five guests use Proxmox HA with asynchronous ZFS replication. Backups are a separate concern. The recovery checklist follows a guest through storage and application checks, supported by an offline [backup freshness checker](automation/README.md#backup-freshness).
-
-**[Local GPU inference](projects/gpu-inference.md).** Native Windows llama.cpp uses CUDA locally and an RPC worker on the other workstation. Saved tests show inference with an 80B model across both GPUs. The services start manually, with explicit controls for loading models and releasing GPU memory.
-
-**[Homepage and services](projects/homepage.md).** The dashboard is my front door to the lab, with host readings, backup status, SSH launchers, and service controls. [Monitoring notes](projects/monitoring.md) follow the data through Prometheus, Grafana, and Kuma, including a collector bug that made an empty response look healthy.
+The P330 Tiny renders the scene on its Intel Arc A310 and streams it to the Raspberry Pi behind the rack screen. [Take a closer look at the Orrery and Wayfarer's berth.](projects/network-orrery.md)
 
 ## The lab
 
-Three Lenovo Tiny systems run Proxmox. A fourth runs Fedora for file storage, backups, and administration. The GPU workstations handle inference separately from the services in the rack.
+![The mini rack under my desk beside the two GPU workstations and UPS](images/desk-area.jpg)
 
-| System | CPU | RAM | Role |
+Three Lenovo Tiny PCs run Proxmox. The fourth is my NAS. Its hostname is `p920`, but the box in the rack is a ThinkCentre M920q.
+
+| System | CPU | RAM | What I use it for |
 | --- | --- | --- | --- |
-| ThinkCentre M90q Gen 5 | Core i9-14900 | 32 GB | Proxmox |
-| ThinkCentre M90q Gen 3 | Core i9-12900T | 32 GB | Proxmox |
-| ThinkStation P330 Tiny | Core i7-9700T | 24 GB | Proxmox |
-| ThinkCentre M920q | Core i5-8500T | 32 GB | Fedora NAS and backup host |
+| ThinkCentre M90q Gen 5 | Core i9-14900 | 32 GB | Proxmox. The RTX 3050 goes to a Windows VM. |
+| ThinkCentre M90q Gen 3 | Core i9-12900T | 32 GB | Proxmox. Jellyfin uses this Arc A310 for transcoding. |
+| ThinkStation P330 Tiny | Core i7-9700T | 24 GB | Proxmox. A second Arc A310 goes to the Orrery VM. |
+| ThinkCentre M920q | Core i5-8500T | 32 GB | Fedora Server, NAS, Proxmox Backup Server and admin host |
+| Raspberry Pi 4 Model B | Broadcom BCM2711 | 4 GB | Moonlight client for the 1280 × 400 rack display |
 | RTX 5090 workstation (32 GB VRAM) | Ryzen 9 9950X | 64 GB | Windows, llama.cpp CUDA backend |
 | RTX 4090 workstation (24 GB VRAM) | Ryzen 7 7800X3D | 32 GB | Windows, llama.cpp RPC worker |
 
-The Proxmox hosts use local ZFS storage. The NAS has an 8 TB data disk and a separate 4 TB backup disk. Neither arrangement provides local disk redundancy. Managed Ethernet connects the lab; the Proxmox links currently run at 1 Gbps.
+Each Proxmox host has a single-disk ZFS root pool. The NAS has an 8 TB data disk and a separate 4 TB backup disk. Both NAS disks depend on that one M920q. [Rack close-up and recovery notes](projects/proxmox.md)
+
+### ThinkPad P1 Gen 6
+
+My daily workstation is a Lenovo ThinkPad P1 Gen 6. It has a Core i9-13900H (14 cores, 20 threads), an RTX 4090 Laptop GPU, 64 GB of DDR5 in two 32 GB modules and a 2 TB SK hynix NVMe drive. The built-in panel is 2560 × 1600. I had Fedora 43 in my earlier inventory. The laptop now runs Fedora 44 Workstation with GNOME 50.
+
+On the road I pair it with a GL.iNet Mudi 7 (GL-E5800). My Panorama Antennas DMM-6-60-2TS9 portable 4G/5G MiMo antenna plugs into the router's two TS-9 ports. I've seen over 1 Gb/s with this setup. Either the laptop or the router can bring Wayfarer back to its berth. [How docking works](projects/network-orrery.md#wayfarer-and-the-docking-station) · [Mudi 7 antenna ports](https://docs.gl-inet.com/router/en/4/tutorials/how_to_change_x3000_and_xe3000_antennas/) · [Panorama antenna](https://panorama-antennas.com/product/dmm-6-60-4g-5g-desk-mount-mimo-antenna-portable-antenna/)
+
+## Linux at work and at home
+
+I administer Red Hat Enterprise Linux (RHEL) professionally. If a service fails after a reboot, `systemctl status <unit>` gives me the exit status. I use `journalctl -b -u <unit>` to read what the service logged just before it stopped, without mixing in failures from earlier boots.
+
+At home, Fedora also runs the rack's storage. The M920q runs Fedora Server 44 and exports the photo library to Immich over NFS. Proxmox Backup Server runs in Podman on the same box. When I check storage, I use `findmnt -T` on the library path to see which filesystem holds it, then `df -h` on that path to see how much room is left.
+
+That mount matters when I check backups. My Python audit compares the VMs and containers I expect to protect with the snapshots in PBS. Immich can pass that check while its originals still need restoring from the separate NAS backup. [Run the backup check](automation/README.md#backup-freshness) or [see what an Immich restore needs](projects/proxmox.md#backups-and-the-photo-library).
+
+## Kubernetes in the rack
+
+I run one Talos cluster on Proxmox. Spike1, Spike2 and Spike3 all run the control plane and take application workloads. When I open AWX through its HTTPS NodePort, the request goes to the web pod on Spike1. Spike2 runs the tasks. PostgreSQL lives on Spike3 alongside the AWX operator and Uptime Kuma. If Spike3 goes down, the other two can keep the control plane running. Neither can mount the files for the AWX database. [Follow an AWX request through the cluster.](projects/talos.md)
+
+## Around the rack
+
+- [Homepage and services](projects/homepage.md) is my front door to the lab. I can check backups, open an SSH session or start a workload from the dashboard.
+- [Monitoring](projects/monitoring.md) follows the readings through Prometheus, Grafana and Kuma, including the collector bug that reported `0/0 up` after a failed request. I also used the Fedora kernel's PCIe counters to [track errors on the NAS SSD](projects/monitoring.md#tracking-pcie-errors-on-the-fedora-nas).
+- For [local GPU inference](projects/gpu-inference.md), I ran an 80B model across two Windows workstations over Ethernet. I used llama.cpp's buffer logs and each card's free VRAM to choose the split. The logs show all 49 transformer layers offloaded.
+- [Desktop tools](projects/desktop-tools.md) covers the widgets I use to see GPU load, switch monitor inputs and change HDR one screen at a time.
+- [Remote and mobile access](projects/mobile-access.md) follows my phone through Tailscale to the NAS wake relay and workstation terminals.
 
 ## Architecture
 
@@ -49,10 +62,10 @@ flowchart TB
     lan --- pve[Three Proxmox hosts]
     lan --- nas[Fedora NAS and backup host]
     lan --- gpu[RTX 5090 and RTX 4090 workstations]
-    pve --> talos[Three Talos control-plane VMs]
+    pve --> talos[Spike1, Spike2 and Spike3]
     pve --> services[Monitoring, DNS, Immich and other guests]
     talos --> apps[Uptime Kuma and AWX]
-    apps --> local[Local volumes on one Talos VM]
+    apps --> local[Local data volumes on Spike3]
     pve --> orrery[Orrery VM with Intel Arc A310]
     orrery -->|Video stream| display[Raspberry Pi rack display]
     services -->|Immich originals| nas
@@ -60,10 +73,8 @@ flowchart TB
     gpu --> inference[Manual llama.cpp CUDA and RPC workloads]
 ```
 
-This is a logical dependency diagram, not a cable or VLAN map. The Talos VMs also run application workloads. Their local volumes and the NAS remain important failure points; three control-plane nodes do not make every application highly available.
-
 ## What I'm working on
 
-The next useful work is fairly practical: test a full restore of Kuma and the photo library, add resource metrics and probes to Kubernetes, and validate the inference launcher's network assumptions after address changes. A GitOps rollout can follow once storage and recovery behavior are documented. These are proposed improvements, not completed deployments.
+I want to restore Kuma and the photo library to test copies and check the data that comes back. I'd also like to add resource metrics and probes in Kubernetes and test the inference launcher's network assumptions after address changes. GitOps can wait until I've tested storage recovery.
 
-The [automation directory](automation/README.md) contains offline checks and examples. [Validation instructions](CONTRIBUTING.md) cover code, manifests, links, and publication checks. [Media notes](images/README.md) describe the photographs, screenshots, and short recordings. Credentials and the private network map stay outside this repository.
+The [automation directory](automation/README.md) has the offline backup and inference checks. See the [validation instructions](CONTRIBUTING.md) to run them, or the [media notes](images/README.md) for photo edits and artwork credits.

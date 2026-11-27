@@ -4,7 +4,7 @@
 
 [![Scrolling through Homepage's host, service, compute, and monitoring panels](../images/homepage-scroll.gif)](../images/homepage-scroll.mp4)
 
-*An eight-second scroll through the dashboard. [Open or download the MP4](../images/homepage-scroll.mp4), or see the [overview screenshot](../images/homepage-overview.jpg) and [first frame](../images/homepage-scroll.jpg). Private labels and camera events are covered; readings and service states are left as captured.*
+[Tour the dashboard](../images/homepage-scroll.mp4), [see the overview](../images/homepage-overview.jpg) or [open the still](../images/homepage-scroll.jpg).
 
 ## Making the summary useful
 
@@ -20,7 +20,7 @@ Host tiles also launch native SSH sessions from the workstation. The browser is 
 
 [![Opening native SSH sessions from Homepage host tiles](../images/homepage-ssh.gif)](../images/homepage-ssh.mp4)
 
-*Selecting host tiles opens separate terminal sessions. [Open or download the recording](../images/homepage-ssh.mp4), or view the [first frame](../images/homepage-ssh.jpg). Usernames, host labels, addresses, and login history are covered in this public copy.*
+Each host tile opens its own terminal. [Watch the SSH launchers](../images/homepage-ssh.mp4) or [open the still](../images/homepage-ssh.jpg).
 
 ## What runs behind the tiles
 
@@ -36,8 +36,6 @@ Host tiles also launch native SSH sessions from the workstation. The browser is 
 <summary>Service, compute, and Kubernetes panels</summary>
 
 ![Homepage panels for media, power, local compute, automation, Kubernetes, and monitoring](../images/homepage-services.jpg)
-
-*The remaining panels from the same capture. Private labels and camera-event history are covered. This records the dashboard's displayed state; it is not an independent health test of every listed integration.*
 
 </details>
 
