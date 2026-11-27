@@ -10,13 +10,17 @@ A small rack, two GPU workstations, and a fairly persistent list of things to fi
 
 Three Lenovo Tiny PCs run Proxmox. A fourth runs Fedora Server and holds the photo library and backups. The little screen at the top of the rack lets me check on the lab from my chair. [Hardware inventory](projects/hardware.md) · [Network map](projects/hardware.md#network-map)
 
-## Linux at work and at home
+<a name="linux-at-work-and-at-home"></a>
+
+## How I back up the rack
+
+I use Ansible to set up backups on my Fedora NAS. My rebuild playbook configures Proxmox Backup Server for the rack's VMs and containers. It also installs systemd timers to mirror shared files to a second disk overnight and check for missing or stale guest backups the next morning. For our Immich library, the container backup holds the database and a separate NAS job copies the original photos. [Photo library backups](projects/proxmox.md#backups-and-the-photo-library)
+
+I run on-demand playbooks from AWX on the Talos cluster in my mini rack. I pick a job template and follow its output in the browser. Nightwatch reads Prometheus metrics and flags failed services or filesystems running low on space. A smaller smoke test checks that AWX itself can run a job.
 
 <a name="thinkpad-p1-gen-6"></a>
 
-I administer Red Hat Enterprise Linux (RHEL) professionally. When a service fails after a reboot, I start with `systemctl status <unit>` for the exit status and `journalctl -b -u <unit>` for the messages from that boot. Fedora Workstation is what I use every day on my [ThinkPad P1 Gen 6](projects/hardware.md#thinkpad-p1-gen-6).
-
-At home, the M920q runs Fedora Server. It exports the Immich originals over NFS and runs Proxmox Backup Server in Podman. A recent backup of the Immich container covers its database. To recover the photos, I also need the separate NAS backup. [How I recover the photo library](projects/proxmox.md#backups-and-the-photo-library) · [Python backup audit](automation/README.md#backup-freshness)
+I use Fedora Workstation on my [ThinkPad P1 Gen 6](projects/hardware.md#thinkpad-p1-gen-6) every day. Tracking down a missing mount on Fedora or following a Talos volume back to its Proxmox disk has made me a better troubleshooter on the Red Hat Enterprise Linux (RHEL) systems I administer at work.
 
 ## Kubernetes in the rack
 
