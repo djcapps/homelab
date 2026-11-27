@@ -26,6 +26,10 @@ I run one Talos cluster on Proxmox. Spike1, Spike2 and Spike3 each run the contr
 
 [Homepage](projects/homepage.md) is the first page I open to check backups and service status. When something looks wrong, I use Prometheus and Grafana for its history and Uptime Kuma to see what actually answered. For example, Kuma can reach the DNS host while a lookup still times out. [DNS and HTTP checks](kubernetes/uptime-kuma/README.md#what-the-checks-tell-me) · [Tracking PCIe errors on the Fedora NAS](projects/monitoring.md#tracking-pcie-errors-on-the-fedora-nas)
 
+## Local AI
+
+I run Qwen on both desktops and on my Fedora ThinkPad. When I want to look something up in a PDF, I open a chat on the NAS and the RTX 5090 answers. The desktop 4090 runs a 27B model on its own. For the 80B model I split the layers between the two towers over Ethernet. Away from my desk, I pick Forge from the ThinkPad's GNOME menu and run my coding tools on the laptop. [Which models run where](projects/local-ai.md) · [How I checked the two-GPU split](projects/gpu-inference.md#why-split-the-workload)
+
 ## Network Orrery
 
 I built a second way to read the rack. In the Orrery, the black hole is my gateway, planets are hosts, and the moons are their guests and services. The P330's Arc A310 draws the scene and streams it to the Pi behind the rack screen.
@@ -38,7 +42,6 @@ From this low angle I can see the grid dip under the gateway. From above, I can 
 
 ## Workstations and remote access
 
-- I split an 80B model across the RTX 5090 and RTX 4090 over Ethernet. The llama.cpp logs show where all 49 transformer layers landed. [Two-workstation inference](projects/gpu-inference.md)
 - SysWidget shows me which processes are using the GPUs. Separate desktop controls let me switch monitor inputs or toggle HDR on one screen. [Desktop tools](projects/desktop-tools.md)
 - From my phone, I can reach the NAS over Tailscale, wake a workstation and open its terminal. [The route home](projects/mobile-access.md)
 

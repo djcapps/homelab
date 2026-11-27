@@ -25,11 +25,11 @@ Each Proxmox host has a single-disk ZFS root pool. The NAS has an 8 TB data disk
 | GeForce RTX 5090, 32 GB VRAM | Ryzen 9 9950X, 64 GB | Windows workstation and local llama.cpp CUDA backend. |
 | GeForce RTX 4090, 24 GB VRAM | Ryzen 7 7800X3D, 32 GB | Windows workstation and llama.cpp RPC worker. |
 
-The workstations sit beside the rack and talk over Ethernet. [How I split a model across both GPUs](gpu-inference.md)
+The workstations sit beside the rack and talk over Ethernet. I run Qwen on each machine on its own, or use llama.cpp to split a larger model across both cards. [Local AI on the desktops](local-ai.md#rtx-5090-desktop) · [Two-GPU inference](gpu-inference.md)
 
 ## ThinkPad P1 Gen 6
 
-My daily workstation is a Lenovo ThinkPad P1 Gen 6. It has a Core i9-13900H (14 cores, 20 threads), an RTX 4090 Laptop GPU, 64 GB of DDR5 in two 32 GB modules and a 2 TB SK hynix NVMe drive. The built-in panel is 2560 × 1600. I had Fedora 43 in my earlier inventory. The laptop now runs Fedora 44 Workstation with GNOME 50.
+My daily workstation is a Lenovo ThinkPad P1 Gen 6. It has a Core i9-13900H (14 cores, 20 threads), an RTX 4090 Laptop GPU with 16 GB of VRAM, 64 GB of DDR5 in two 32 GB modules and a 2 TB SK hynix NVMe drive. The built-in panel is 2560 × 1600. I had Fedora 43 in my earlier inventory. The laptop now runs Fedora 44 Workstation with GNOME 50. [The local models I start from GNOME](local-ai.md#thinkpad-p1-gen-6)
 
 On the road I pair it with a GL.iNet Mudi 7 (GL-E5800). My Panorama Antennas DMM-6-60-2TS9 portable 4G/5G MiMo antenna plugs into the router's two TS-9 ports. I've seen over 1 Gb/s with this setup. Either the laptop or the router can bring Wayfarer back to its berth. [How docking works](network-orrery.md#wayfarer-and-the-docking-station) · [Mudi 7 antenna ports](https://docs.gl-inet.com/router/en/4/tutorials/how_to_change_x3000_and_xe3000_antennas/) · [Panorama antenna](https://panorama-antennas.com/product/dmm-6-60-4g-5g-desk-mount-mimo-antenna-portable-antenna/)
 

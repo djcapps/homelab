@@ -1,6 +1,6 @@
 # Inference across two workstations
 
-I have an RTX 5090 workstation with 64 GB system RAM and an RTX 4090 workstation with 32 GB. Native Windows llama.cpp runs a local CUDA backend on the 5090 and an RPC worker on the 4090. The cards have nominally 32 GB and 24 GB of VRAM, on separate machines connected by Ethernet.
+My RTX 5090 and RTX 4090 sit beside each other under my desk. They run Windows and talk over Ethernet. For my largest llama.cpp setup, the 5090 runs the server and the 4090 runs an RPC worker. I also run smaller models on each machine and on my Fedora laptop. [Local AI across the lab](local-ai.md)
 
 <p align="center">
   <img src="../images/gpu-workstations.jpg" width="580" alt="My two GPU workstation towers beside an APC UPS under the desk">
@@ -8,11 +8,11 @@ I have an RTX 5090 workstation with 64 GB system RAM and an RTX 4090 workstation
 
 ## Why split the workload
 
-The installed Q4_K_M 80B model file is about 48.4 GB, before runtime allocations. It does not fit on either card alone. Layer splitting makes use of hardware I already have, while keeping the HTTP API on the coordinator's loopback interface.
+I wanted to run a Q4_K_M build of Qwen3-Next-80B-A3B-Instruct. Even though the model uses about 3 billion parameters for each token, the weights I have to load take up 48.4 GB. The 5090 has 32 GB of VRAM and the 4090 has 24 GB. [Qwen's model card](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct)
 
-The existing launch profile uses one parallel slot and a 56:44 split in the verified order of local CUDA device, then remote RPC device. That split came from recorded buffer placement and free-memory checks, not just adding the advertised VRAM capacities. Desktop applications also use these GPUs.
+I tried the automatic split first. It put 27,444 MiB of model buffers on the 5090. Moving one more layer to the 4090 brought that down to 26,556 MiB and put 19,439 MiB on the worker. I kept the 56:44 split with one request at a time. The load log reported `49/49 layers` on the GPUs. A 167 MiB token-embedding buffer stayed CPU-mapped.
 
-The RPC transport is experimental and is not authenticated or encrypted. Its intended deployment is a narrowly restricted trusted connection. A firewall restriction is still not transport authentication. The public examples do not open ports, change routes, start workers, or download model weights.
+I check that the worker is reachable over wired Ethernet and that both cards have enough free memory before I load the model. The chat API listens on loopback. The worker's RPC connection has no authentication or encryption, so I limit it to the coordinator on the wired network. [Run my offline preflight check](../automation/README.md#inference-preflight) · [llama.cpp RPC](https://github.com/ggml-org/llama.cpp/tree/master/tools/rpc) · [Multi-GPU documentation](https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md)
 
 ## The control window
 
@@ -22,20 +22,12 @@ The RPC transport is experimental and is not authenticated or encrypted. Its int
 
 *I've selected the two-GPU profile here. Both workloads are still off.*
 
-The React/TypeScript/Electron control window keeps model startup explicit. Opening it, or restoring it through [Widget Dock](desktop-tools.md#widget-dock-and-ai-control), does not allocate the GPUs. Closing the window also does not implicitly stop a running model.
-
-The main process accepts a fixed set of project actions through restricted IPC. Before stopping a process, it checks that the process belongs to the configured project. Switching workloads includes releasing the previous allocation; a failed or unconfirmed remote shutdown must remain visible instead of reporting that both GPUs are free. The launch path also checks the configured network route before allocating GPU memory.
-
-The [SysWidget readings](desktop-tools.md#syswidget) help distinguish low GPU utilization from available VRAM. The [Grafana history](monitoring.md#following-a-reading) provides a longer view of load, temperature, and power.
+I use AI Control to start and stop the workloads. If I hide the window with Widget Dock, the model keeps running. When I switch to ComfyUI, the launcher checks that it owns the processes it's stopping, then checks that the GPUs are free. If the remote worker fails to stop, I want to see that before I try to load another model. [Widget Dock and AI Control](desktop-tools.md#widget-dock-and-ai-control) · [GPU readings in SysWidget](desktop-tools.md#syswidget) · [GPU history in Grafana](monitoring.md#following-a-reading)
 
 ## What has been tested
 
-Saved validation files contain actual inference responses from a Qwen3-Next-80B-A3B-Instruct derivative in Q4_K_M format. The build is pinned to llama.cpp commit `785322d17f2d51e5185cf996a1f4e46d87640841`. Device logs show 49 of 49 transformer layers offloaded across the two GPUs, with a small CPU-mapped token-embedding buffer remaining.
+I first ran Qwen3-0.6B locally and then across both GPUs to check that the worker could actually do inference. The full run used the `abliterated` Q4_K_M build of Qwen3-Next-80B-A3B-Instruct and llama.cpp commit `785322d17f2d51e5185cf996a1f4e46d87640841`. I also switched from the LLM to a ComfyUI job on the 5090 and back again.
 
-The tests also exercised switching between the distributed LLM and a separate ComfyUI workload on the 5090. ComfyUI does not use llama.cpp RPC to pool the worker's memory. The control application stops only processes belonging to these projects, checking process identity before termination.
+For a coding check, I gave OpenCode a small project with a failing Node test. At 8,192 tokens it kept compacting its context. At 32,768 it reproduced the failure, edited the source, and passed the test. I ran the test again outside the coding tool to check its work.
 
-A small local coding test initially exhausted an 8,192-token working context through repeated compaction. With a 32,768-token profile, the agent read the fixture, reproduced a failing test, edited the source, and passed an independent test rerun. That is evidence of basic tool use on one fixture, not a coding benchmark or a full-context stress test.
-
-I am leaving throughput figures out of this overview. The saved measurements are short runs with specific inputs, and a cached model reload was slower than the first load. The reason for that loading behavior remains unresolved.
-
-References: [llama.cpp RPC](https://github.com/ggml-org/llama.cpp/tree/master/tools/rpc) and [multi-GPU documentation](https://github.com/ggml-org/llama.cpp/blob/master/docs/multi-gpu.md). Model files and publisher licenses remain outside this repository.
+One thing I still haven't explained is why the cached model took longer to reload than it did the first time.
