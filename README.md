@@ -4,11 +4,11 @@ A small rack, two GPU workstations, and a fairly persistent list of things to fi
 
 ## Network Orrery
 
-[![The gateway at the center of the Orrery, surrounded by host planets and their smaller service moons](images/orrery-overview.jpg)](projects/network-orrery.md)
+[![Wayfarer's engines and exposed truss in the foreground, docked to a solar-panel station in front of the gateway's bright jet](images/orrery-fleet.jpg)](projects/network-orrery.md)
 
-I built an orrery of my network. The black hole is my gateway. The planets are hosts, and the little moons tell me where their guests and services live. If I want to know which machine is carrying a Talos VM, I follow the little X-15 flying between the VM and its Proxmox host. If I want to know whether my travel gear is reachable, I look for a ship called Wayfarer at the dock.
+That's Wayfarer, seen from the engine end. When I see it attached to the station, I know my ThinkPad or my travel router is reachable. The black hole beyond the station is my gateway. Each planet is a host, the moons are its guests and services, and three little X-15 shuttles show me which Proxmox machines carry my Talos cluster.
 
-The P330 Tiny renders the scene on its Intel Arc A310 and streams it to the Raspberry Pi behind the rack screen. [Take a closer look at the Orrery and Wayfarer's berth.](projects/network-orrery.md)
+The P330 Tiny's Intel Arc A310 draws the scene and streams it to the Pi behind the rack screen. I can pull back to see what's answering, then move right up to the docking collar to see the panels and trusswork on the models I built. [Tour the Orrery, from Wayfarer's berth to the far side of the black hole.](projects/network-orrery.md)
 
 ## The lab
 

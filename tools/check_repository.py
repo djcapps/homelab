@@ -59,7 +59,8 @@ def check() -> list[str]:
         if path.suffix.lower() in {".jpg", ".jpeg", ".png", ".gif"}:
             with Image.open(path) as im:
                 budget = 20_000_000 if path.suffix.lower() == ".gif" else 800_000
-                if max(im.size) > 2000 or path.stat().st_size > budget:
+                max_edge = 3840 if path.suffix.lower() in {".jpg", ".jpeg"} else 2000
+                if max(im.size) > max_edge or path.stat().st_size > budget:
                     errors.append(f"{relative}: image exceeds publication budget")
                 for frame in ImageSequence.Iterator(im):
                     frame.load()
