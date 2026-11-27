@@ -10,7 +10,7 @@ I built a slightly unreasonable way to look at my home network. The black hole i
 
 *Only the ThinkPad is answering here, over Tailscale. That's enough to keep Wayfarer docked.*
 
-I gave my travel gear one ship and a fixed station. Wayfarer docks when either my ThinkPad P1 Gen 6 or my GL.iNet Mudi 7 (GL-E5800) answers over the LAN or Tailscale. If I shut down the laptop but the Mudi still answers over Tailscale, the ship stays put. I can open the inspector to see which device answered and over which connection. [My ThinkPad and travel kit](hardware.md#thinkpad-p1-gen-6)
+I gave my travel gear one ship and a fixed station. I check my ThinkPad P1 Gen 6 over both the LAN and Tailscale, and my GL.iNet Mudi 7 (GL-E5800) over Tailscale. Either device can bring Wayfarer home. If I shut down the laptop but the Mudi still answers, the ship stays put. I can open the inspector to see which device answered and over which connection. [My ThinkPad and travel kit](hardware.md#thinkpad-p1-gen-6)
 
 When fresh checks show both devices are unreachable, Wayfarer backs away and disappears. The station stays where it is, labeled **Empty berth**. If neither device has a fresh positive reading and either check is missing or stale, the label reads **Presence unknown**. The Orrery polls once a second. A presence feed more than four seconds old expires, and an individual device reading expires after eight seconds.
 
@@ -18,9 +18,24 @@ When fresh checks show both devices are unreachable, Wayfarer backs away and dis
 
 *An earlier view with both devices away. Look at the open collar where the ship was.*
 
-### What changes when I move closer
+## Making the fleet with TRELLIS.2
 
-The ship and station are two of the five models I made on my workstation. Look just behind Wayfarer's nose in the docked view. The reddish foil, white hull panels and bare truss each catch the light differently. Each model has a 4096 × 4096 color map and a second map that tells the renderer how rough or metallic each part is. [Look along the truss from the engine end](../images/orrery-fleet.jpg)
+Wayfarer started with one reference image of a white ship with engine pods around an open truss. I ran Microsoft's TRELLIS.2 image-to-3D model locally on my desktop RTX 4090, using Ubuntu 22.04 under WSL2. I repeated the process with a separate image each for the docking station, the X-15 shuttle, the ARCHITECT carrier and the AEGIS relay. [Microsoft's TRELLIS.2 project](https://github.com/microsoft/TRELLIS.2)
+
+I used the 1536 resolution setting in low-memory mode on the 24 GB card. For Wayfarer I set the export target to 500,000 faces and saved a GLB containing the mesh and two 4096 × 4096 textures. One supplies the color. The other tells the renderer how rough or metallic each part is. Look at how differently the white hull, reddish foil and bare truss catch the light.
+
+<p align="center">
+  <a href="../images/trellis-wayfarer.jpg"><img src="../images/trellis-wayfarer.jpg" width="350" alt="The original TRELLIS.2 preview of Wayfarer alone, with four engine bells around its exposed truss"></a>
+  <a href="../images/orrery-fleet.jpg"><img src="../images/orrery-fleet.jpg" width="384" alt="Wayfarer seen from the engine end in the live Orrery, with its nose attached to the station in front of the gateway"></a>
+</p>
+
+*Follow the truss from the engines to the nose. In the Orrery, that's where the two models meet.*
+
+In Blender I repaired the station's lower truss, leveled the solar panels and added a docking collar with an attachment point named `Wayfarer_berth`. In Three.js I marked the center of Wayfarer's nose ring and lined it up with that point. When my travel gear comes online, the Orrery moves the ship into place while the station stays put.
+
+ARCHITECT needed a different edit. I split its hangar face into three moving doors and added a cradle so the Orrery could animate a separate craft coming through the opening. [See the carrier in the scene](#architect-and-aegis)
+
+### What changes when I move closer
 
 Across the system, Wayfarer takes about 35,000 triangles to draw. When I move in close, I get all 469,305. Both levels use the same textures, so the markings stay put as I approach. That leaves the Arc A310 less work to do when the ship is only a few pixels wide on the rack screen.
 

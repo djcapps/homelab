@@ -34,7 +34,7 @@ I built a second way to read the rack. In the Orrery, the black hole is my gatew
   <a href="projects/network-orrery.md#gravity-grid-and-orbital-layout"><img src="images/orrery-gravity-grid.jpg" width="600" alt="Seen from near the orbital plane, blue grid lines curve into a deep well beneath the gateway black hole"></a>
 </p>
 
-From this low angle I can see the grid dip under the gateway. From above, I can pick out the three Proxmox hosts on one lane and the ringed NAS farther out. Wayfarer's berth tells me whether my travel gear is reachable. [See the grid and orbital layout](projects/network-orrery.md#gravity-grid-and-orbital-layout) · [Visit Wayfarer's berth](projects/network-orrery.md#wayfarer-and-the-docking-station)
+From this low angle I can see the grid dip under the gateway. From above, I can pick out the three Proxmox hosts on one lane and the ringed NAS farther out. I used TRELLIS.2 on my desktop RTX 4090 to turn reference images into five textured 3D models, including Wayfarer and the station where it docks when my travel gear is online. [See the grid and orbital layout](projects/network-orrery.md#gravity-grid-and-orbital-layout) · [How I built the fleet and connected it to the lab](projects/network-orrery.md#making-the-fleet-with-trellis2)
 
 ## Workstations and remote access
 
