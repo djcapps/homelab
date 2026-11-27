@@ -20,9 +20,21 @@ When fresh checks show both devices are unreachable, Wayfarer backs away and dis
 
 ### What changes when I move closer
 
-The ship and station are two of the five models I made on my workstation. Look just behind Wayfarer's nose in the docked view. The reddish foil, white hull panels and bare truss each catch the light differently. Each model has a 4096 × 4096 color map and a second map that tells the renderer how rough or metallic each part is.
+The ship and station are two of the five models I made on my workstation. Look just behind Wayfarer's nose in the docked view. The reddish foil, white hull panels and bare truss each catch the light differently. Each model has a 4096 × 4096 color map and a second map that tells the renderer how rough or metallic each part is. [Look along the truss from the engine end](../images/orrery-fleet.jpg)
 
 Across the system, Wayfarer takes about 35,000 triangles to draw. When I move in close, I get all 469,305. Both levels use the same textures, so the markings stay put as I approach. That leaves the Arc A310 less work to do when the ship is only a few pixels wide on the rack screen.
+
+## Gravity Grid and orbital layout
+
+[![A low view across the orbital plane shows the blue grid bending into a funnel beneath the black hole, with planets on either side](../images/orrery-gravity-grid.jpg)](../images/orrery-gravity-grid.jpg)
+
+When I lower the camera, I can see the gap between the black hole and the grid beneath it. The spokes twist as they drop into the central well. Smaller dips follow the planets as they move. The renderer uses each planet's position and size to shape that patch of the grid. In **Overview**, I can press **G** to hide the grid and leave the orbital paths visible. [Find the Gravity Grid control on the toolbar](../images/orrery-grid-controls.jpg)
+
+[![The orbital layout seen from above, with the gateway in the center, groups of service moons around host planets and the ringed NAS on the outer lane](../images/orrery-orbital-layout.jpg)](../images/orrery-orbital-layout.jpg)
+
+I use two landmarks in the high view. The ringed planet on the far left is my M920q NAS. The three bodies clustered just below and right of the gateway are my Talos VMs, with their AWX carrier alongside.
+
+There are five lanes from the gateway out. The switches, UPS and rack Pi take the inside lane. The Talos VMs share the next one with peripherals. The three Proxmox hosts sit farther out, followed by the GPU workstations, then the NAS. The inner planets come around faster than the outer ones. The little loops around individual planets are the orbits of their guests and services.
 
 ## From a service check to a moon
 

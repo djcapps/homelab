@@ -31,10 +31,10 @@ I run one Talos cluster on Proxmox. Spike1, Spike2 and Spike3 each run the contr
 I built a second way to read the rack. In the Orrery, the black hole is my gateway, planets are hosts, and the moons are their guests and services. The P330's Arc A310 draws the scene and streams it to the Pi behind the rack screen.
 
 <p align="center">
-  <a href="projects/network-orrery.md"><img src="images/orrery-fleet.jpg" width="540" alt="Wayfarer's engines face the viewer as the ship sits at its solar-panel berth, with the gateway's bright jet beyond"></a>
+  <a href="projects/network-orrery.md#gravity-grid-and-orbital-layout"><img src="images/orrery-gravity-grid.jpg" width="600" alt="Seen from near the orbital plane, blue grid lines curve into a deep well beneath the gateway black hole"></a>
 </p>
 
-Wayfarer is docked here because my ThinkPad answered over Tailscale. If both the laptop and my travel router are away, that berth sits empty. [Tour the Orrery and see how docking works](projects/network-orrery.md)
+From this low angle I can see the grid dip under the gateway. From above, I can pick out the three Proxmox hosts on one lane and the ringed NAS farther out. Wayfarer's berth tells me whether my travel gear is reachable. [See the grid and orbital layout](projects/network-orrery.md#gravity-grid-and-orbital-layout) · [Visit Wayfarer's berth](projects/network-orrery.md#wayfarer-and-the-docking-station)
 
 ## Workstations and remote access
 
